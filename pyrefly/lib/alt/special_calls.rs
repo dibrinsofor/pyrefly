@@ -887,9 +887,9 @@ impl<'ctx, 'answer, Ans: LookupAnswer> AnswersSolver<'ctx, 'answer, Ans> {
                         }
                     }
                 }
-            } else if contains_subscript
-                && (matches!(&class_info_ty, Type::SpecializedClassDef(_))
-                    || matches!(&class_info_ty, Type::Type(f) if matches!(&**f, Type::ClassType(cls) if !cls.targs().is_empty())))
+            } else if (matches!(&class_info_ty, Type::SpecializedClassDef(_))
+                || contains_subscript
+                    && matches!(&class_info_ty, Type::Type(f) if matches!(&**f, Type::ClassType(cls) if !cls.targs().is_empty())))
             {
                 // If the raw expression contains something that structurally looks like `A[T]` and
                 // part of the expression resolves to a parameterized class type, then we likely have a
