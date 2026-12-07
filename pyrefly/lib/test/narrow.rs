@@ -1684,6 +1684,7 @@ issubclass(list, X) # E: Expected class object, got parameterized generic type: 
 );
 
 testcase!(
+    bug = "y[0] may be a plain class object at runtime, so this call is legal",
     test_isinstance_subscript_of_class_objects,
     r#"
 def f(x, y: list[type[list[int]]]):
