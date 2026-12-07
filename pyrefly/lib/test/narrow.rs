@@ -1684,6 +1684,14 @@ issubclass(list, X) # E: Expected class object, got parameterized generic type: 
 );
 
 testcase!(
+    test_isinstance_subscript_of_class_objects,
+    r#"
+def f(x, y: list[type[list[int]]]):
+    return isinstance(x, y[0]) # E: Expected class object, got parameterized generic type: `type[list[int]]`
+    "#,
+);
+
+testcase!(
     test_isinstance_error,
     r#"
 from typing import assert_type
