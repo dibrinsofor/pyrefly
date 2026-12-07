@@ -1672,6 +1672,19 @@ isinstance(1, Y)  # E: Expected class object
 );
 
 testcase!(
+    bug = "We only detect parameterized generics written inline with square brackets",
+    test_isinstance_old_style_alias_error,
+    r#"
+from typing import TypeAlias
+X: TypeAlias = list[int]
+Y = list[int]
+isinstance(1, X)
+isinstance(1, Y)
+issubclass(list, X)
+    "#,
+);
+
+testcase!(
     test_isinstance_error,
     r#"
 from typing import assert_type
