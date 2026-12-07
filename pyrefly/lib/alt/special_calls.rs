@@ -887,8 +887,8 @@ impl<'ctx, 'answer, Ans: LookupAnswer> AnswersSolver<'ctx, 'answer, Ans> {
                         }
                     }
                 }
-            } else if (matches!(&class_info_ty, Type::SpecializedClassDef(_))
-                || contains_subscript
+            } else if matches!(&class_info_ty, Type::SpecializedClassDef(_))
+                || (contains_subscript
                     && matches!(&class_info_ty, Type::Type(f) if matches!(&**f, Type::ClassType(cls) if !cls.targs().is_empty())))
             {
                 // If the raw expression contains something that structurally looks like `A[T]` and
